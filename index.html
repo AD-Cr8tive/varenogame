@@ -412,6 +412,39 @@
         }
       }
 
+      /* ریسپانسیو کردن لوگوی بالای صفحه: بدون هیچ شیفت افقی ثابت پیکسلی،
+   لوگو همیشه با flex در مرکز صفحه قرار می‌گیرد و اندازه‌اش با یک
+   max-width مطلوب و نسبی برای هر سایز صفحه (دسکتاپ/تبلت/موبایل)
+   تنظیم می‌شود تا هم روی پی‌سی و هم روی موبایل درست و تمیز نمایش داده شود. */
+      .logo-fallback {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding-top: 2.5rem;
+      }
+
+      .logo-fallback img {
+        width: 100%;
+        max-width: 580px;
+        height: auto;
+        display: block;
+      }
+
+      @media (max-width: 640px) {
+        .logo-fallback {
+          padding-top: 1.75rem;
+        }
+        .logo-fallback img {
+          max-width: 390px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .logo-fallback img {
+          max-width: 150px;
+        }
+      }
+
       .logo-sub {
         margin-top: 0.75rem;
         color: var(--text-dim);
@@ -523,212 +556,6 @@
         margin-top: 0.5rem;
         color: var(--text-dim);
         font-size: 0.88rem;
-      }
-
-      /* ---------------------------------------------------------------------
-   ۸. بخش کارت‌های اعضای تیم
---------------------------------------------------------------------- */
-      .team-section {
-        padding: 2rem 1.25rem 5rem;
-      }
-
-      .team-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2rem;
-        max-width: 1150px;
-        margin: 0 auto;
-      }
-
-      .card-outer {
-        flex: 1 1 100%;
-        max-width: 420px;
-        animation: floatCard 5s ease-in-out infinite;
-      }
-      .card-outer:nth-child(1) {
-        animation-delay: 0s;
-      }
-      .card-outer:nth-child(2) {
-        animation-delay: 0.4s;
-      }
-      .card-outer:nth-child(3) {
-        animation-delay: 0.8s;
-      }
-      .card-outer:nth-child(4) {
-        animation-delay: 1.2s;
-      }
-      .card-outer:nth-child(5) {
-        animation-delay: 1.6s;
-      }
-
-      @keyframes floatCard {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      @media (min-width: 620px) {
-        .card-outer {
-          flex: 1 1 calc(50% - 2rem);
-        }
-      }
-      @media (min-width: 980px) {
-        .card-outer {
-          flex: 1 1 calc(33.333% - 2rem);
-        }
-      }
-
-      /* لایه بیرونی کارت: میزبان نوار رنگی چرخان دور کارت.
-   perspective برای افکت تیلت سه‌بعدی هنگام حرکت موس (در JS) لازم است. */
-      .card-outer {
-        perspective: 900px;
-      }
-
-      .card {
-        position: relative;
-        border-radius: var(--radius-lg);
-        padding: 2px; /* ضخامت نوار رنگی دور کارت */
-        overflow: hidden; /* برش نوار رنگی چرخان دقیقاً به فرم گرد کارت */
-        transition: transform 0.35s var(--ease-soft);
-        transform-style: preserve-3d;
-      }
-
-      .card:hover,
-      .card:focus-within {
-        transform: scale(1.04);
-      }
-
-      /* نوار رنگی دور کارت — با conic-gradient چرخان
-   این لایه بزرگ‌تر از کارت است (inset منفی زیاد) تا هنگام چرخش گوشه‌ای
-   خالی نماند؛ overflow:hidden روی .card آن را به فرم گرد کارت برش می‌زند. */
-      .card::before {
-        content: "";
-        position: absolute;
-        inset: -45%;
-        background: conic-gradient(
-          from 0deg,
-          var(--c-deep),
-          var(--c-bright),
-          var(--c-dark),
-          var(--c-deep)
-        );
-        animation: rotateBorder 4s linear infinite;
-        z-index: 0;
-      }
-
-      @keyframes rotateBorder {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      /* بدنه اصلی کارت — رنگ پس‌زمینه ثابت (بدون شیشه‌ای/شفاف بودن) */
-      .card-inner {
-        position: relative;
-        z-index: 1;
-        border-radius: 20px;
-        background: var(--c-gray-1);
-        border: 1px solid var(--c-gray-2);
-        padding: 1.75rem 1.5rem;
-        overflow: hidden;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-        transition: box-shadow 0.35s ease;
-      }
-
-      .card:hover .card-inner,
-      .card:focus-within .card-inner {
-        box-shadow:
-          0 18px 45px rgba(15, 157, 88, 0.45),
-          0 10px 25px rgba(57, 232, 143, 0.25);
-      }
-
-      /* افکت رفلکت شیشه‌ای هنگام هاور */
-      .card-inner .shine {
-        position: absolute;
-        top: 0;
-        right: -60%;
-        width: 45%;
-        height: 100%;
-        background: linear-gradient(
-          120deg,
-          transparent,
-          rgba(255, 255, 255, 0.28),
-          transparent
-        );
-        transform: skewX(-15deg) translateX(0%);
-        pointer-events: none;
-        opacity: 0;
-      }
-
-      .card:hover .shine,
-      .card:focus-within .shine {
-        animation: shine 1.1s ease;
-      }
-
-      @keyframes shine {
-        0% {
-          transform: skewX(-15deg) translateX(0%);
-          opacity: 0;
-        }
-        15% {
-          opacity: 1;
-        }
-        100% {
-          transform: skewX(-15deg) translateX(-330%);
-          opacity: 0;
-        }
-      }
-
-      .avatar {
-        width: 92px;
-        height: 92px;
-        border-radius: 50%;
-        margin: 0 auto 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px dashed rgba(255, 255, 255, 0.25);
-        color: var(--text-dim);
-        font-size: 0.8rem;
-        /* راهنما: برای گذاشتن عکس واقعی، این background-color را حذف کرده و
-     background-image: url('آدرس-عکس.jpg') را اضافه کنید، یا این div را
-     با یک تگ <img> جایگزین کنید. */
-      }
-
-      .member-info {
-        text-align: center;
-      }
-
-      .placeholder-field {
-        opacity: 0.7;
-        margin: 0.35rem 0;
-        font-size: 0.92rem;
-        line-height: 1.6;
-      }
-
-      .member-name {
-        display: block;
-        font-size: 1.15rem;
-        font-weight: 700;
-        margin-bottom: 0.35rem;
-        opacity: 0.85;
-      }
-
-      .member-role {
-        display: inline-block;
-        margin-top: 0.3rem;
-        font-size: 0.75rem;
-        letter-spacing: 1px;
-        color: var(--c-bright);
-        border: 1px solid rgba(57, 232, 143, 0.3);
-        border-radius: 999px;
-        padding: 0.2rem 0.8rem;
       }
 
       /* ---------------------------------------------------------------------
@@ -974,21 +801,6 @@
         overflow: hidden;
       }
 
-      .cta-box::before {
-        content: "";
-        position: absolute;
-        inset: -2px;
-        background: conic-gradient(
-          from 0deg,
-          transparent,
-          var(--c-deep),
-          transparent 30%
-        );
-        animation: rotateBorder 6s linear infinite;
-        z-index: 0;
-        opacity: 0.5;
-      }
-
       .cta-box-inner {
         position: relative;
         z-index: 1;
@@ -1194,6 +1006,20 @@
           left: 1rem;
           bottom: 1rem;
         }
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem 0.6rem;
+        }
+        .footer-col h4 {
+          font-size: 0.8rem;
+          margin-bottom: 0.6rem;
+        }
+        .footer-col ul {
+          gap: 0.4rem;
+        }
+        .footer-col a {
+          font-size: 0.72rem;
+        }
       }
     </style>
   </head>
@@ -1218,7 +1044,6 @@
     <nav id="side-nav" aria-label="پیمایش بخش‌ها">
       <button data-section="hero" aria-label="هرو"></button>
       <button data-section="stats" aria-label="آمار"></button>
-      <button data-section="team" aria-label="تیم"></button>
       <button data-section="games" aria-label="بازی‌ها"></button>
       <button data-section="features" aria-label="ویژگی‌ها"></button>
       <button data-section="motivation" aria-label="انگیزشی"></button>
@@ -1229,11 +1054,7 @@
      ۶. بخش هرو / لوگو
 =================================================================== -->
     <div class="logo-fallback">
-      <img
-        style="width: 600px; transform: translateX(-475px) translateY(100px)"
-        src="./img/6c06c270-e31e-4913-a289-ce3e634b42d6.png"
-        alt="logo"
-      />
+      <img src="./img/6c06c270-e31e-4913-a289-ce3e634b42d6.png" alt="logo" />
     </div>
     <section class="hero" id="hero">
       <div class="logo-wrap">
@@ -1285,161 +1106,6 @@
             <span class="stat-number" data-target="4">0</span>
             <span class="stat-label">جم و رویداد</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-     ۸. بخش کارت‌های اعضای تیم
-=================================================================== -->
-    <section class="team-section" id="team">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">TEAM</span>
-          <h2 class="section-title">اعضای تیم</h2>
-          <p class="section-desc">
-            افرادی که پشت صحنه Vareno Game، هر روز دنیاهای تازه می‌سازند.
-          </p>
-        </div>
-
-        <div class="team-grid">
-          <!-- الگوی تکرارشونده کارت عضو تیم — برای افزودن/حذف عضو، این بلوک .card-outer را کپی/حذف کنید -->
-          <div class="card-outer">
-            <div class="card" tabindex="0">
-              <div class="card-inner">
-                <div class="shine"></div>
-                <div class="avatar">
-                  <img
-                    style="
-                      border-radius: 50%;
-                      width: 145px;
-                      transform: translateY(-5px);
-                    "
-                    src="./img/Ily.jpeg"
-                    alt="ily"
-                  />
-                </div>
-                <div class="member-info">
-                  <!-- نام عضو تیم: برای تغییر، متن داخل این span را ویرایش کنید -->
-                  <span class="member-name">ایلیا حلمی</span>
-                  <p class="placeholder-field">9384 606 910 98+</p>
-
-                  <span class="member-role"
-                    >طراحی پوستر و بنر <br />و ادمین و پشتیبان پیج و چنل
-                    تیم</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-outer">
-            <div class="card" tabindex="0">
-              <div class="card-inner">
-                <div class="shine"></div>
-                <div class="avatar">
-                  <img
-                    style="
-                      border-radius: 50%;
-                      width: 137px;
-                      transform: translateY(-5px);
-                    "
-                    src="./img/Arshia.jpeg"
-                    alt="Arshia"
-                  />
-                </div>
-                <div class="member-info">
-                  <span class="member-name">عرشیا موگویی</span>
-                  <p class="placeholder-field">6216 138 920 98+</p>
-
-                  <span class="member-role"
-                    >طراحی و ساخت blueprint<br />و محیط بازی</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-outer">
-            <div class="card" tabindex="0">
-              <div class="card-inner">
-                <div class="shine"></div>
-                <div class="avatar">
-                  <img
-                    style="
-                      border-radius: 50%;
-                      width: 130px;
-                      transform: translateY(-5px);
-                    "
-                    src="./img/Danial.jpg"
-                    alt="Danial"
-                  />
-                </div>
-                <div class="member-info">
-                  <span class="member-name">دانیال علی نژاد</span>
-                  <p class="placeholder-field">2120 142 910 98+</p>
-
-                  <span class="member-role"
-                    >طراحی و برنامه نویسی blueprint<br />بازی و AI ها</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-outer">
-            <div class="card" tabindex="0">
-              <div class="card-inner">
-                <div class="shine"></div>
-                <div class="avatar">
-                  <img
-                    style="
-                      border-radius: 50%;
-                      width: 140px;
-                      transform: translateY(-5px);
-                    "
-                    src="./img/Ilya-m.jpg"
-                    alt="Ilya-m"
-                  />
-                </div>
-                <div class="member-info">
-                  <span class="member-name">ایلیا موسوی</span>
-                  <p class="placeholder-field">2213 972 910 98+</p>
-
-                  <span class="member-role"
-                    >طراحی و ساخت کاراکتر ها<br />و صدا گذاری</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-outer">
-            <div class="card" tabindex="0">
-              <div class="card-inner">
-                <div class="shine"></div>
-                <div class="avatar">
-                  <img
-                    style="
-                      border-radius: 50%;
-                      width: 130px;
-                      transform: translateY(-5px);
-                    "
-                    src="./img/Hamed.jpeg"
-                    alt="Hamed"
-                  />
-                </div>
-                <div class="member-info">
-                  <span class="member-name">حامد مهدوی نژاد</span>
-                  <p class="placeholder-field">9337 968 930 98+</p>
-                  <span class="member-role"
-                    >طراحی محیط بازی<br />تهیه خروجی از بازی تکمیل شده</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- پایان الگوی کارت‌ها -->
         </div>
       </div>
     </section>
@@ -1612,7 +1278,6 @@
           <h4>Vareno Game</h4>
           <ul>
             <li><a href="#hero">صفحه اصلی</a></li>
-            <li><a href="#team">تیم</a></li>
             <li><a href="#games">بازی‌ها</a></li>
           </ul>
         </div>
@@ -1743,7 +1408,6 @@
         var sectionIds = [
           "hero",
           "stats",
-          "team",
           "games",
           "features",
           "motivation",
